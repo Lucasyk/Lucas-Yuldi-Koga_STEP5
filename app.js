@@ -3,7 +3,6 @@ const displayBtn = document.getElementById("display-btn");
 const displayArea = document.getElementById("display-area");
 const colorBtn = document.getElementById("color-btn");
 const colors = ["lightblue", "lightgreen", "lightcoral"];
-const highlightBtn = document.getElementById("highlight-btn");
 const table = document.getElementById("data-table");
 let currentIndex = 0;
 let textCount = 0;
@@ -16,6 +15,8 @@ displayBtn.addEventListener("click", () => {
 		alert("入力値が空です。");
 		return;
 	}
+	//Highlighting the display area
+	displayArea.classList.toggle("highlight");
 	//Creating Elements
 	const div = document.createElement("div");
 	const tr = document.createElement("tr");
@@ -28,17 +29,17 @@ displayBtn.addEventListener("click", () => {
 	//Appending child to each elements
 	displayArea.appendChild(div);
 	tr.appendChild(button);
-  table.appendChild(tr);
-  //Count the children and remove if it is over 3 counts.
-  const count = table.childElementCount;
-  if (count >= 3) {
-    table.firstChild.remove();
-  }
+	table.appendChild(tr);
+	//Count the children and remove if it is over 3 counts.
+	const count = table.childElementCount;
+	if (count  >=  4) {
+		table.firstChild.remove();
+	}
 	//Adding delete button function
 	button.onclick = function () {
-    button.parentElement.remove();
+		button.parentElement.remove();
 		textCount--;
-		if (textCount < 3) highlightBtn.style.visibility = "visible";
+		if (textCount < 3) displayBtn.style.visibility = "visible";
 	};
 	//Reset text contents
 	textBox.value = "";
@@ -46,7 +47,7 @@ displayBtn.addEventListener("click", () => {
 	//Incrementing textCount
 	textCount++;
 	if (textCount >= 3) {
-		highlightBtn.style.visibility = "hidden";
+		displayBtn.style.visibility = "hidden";
 	}
 });
 
@@ -60,8 +61,4 @@ function getNextColor() {
 	currentIndex = (currentIndex + 1) % colors.length;
 }
 
-highlightBtn.addEventListener("click", () => {
-	displayArea.classList.toggle("highlight");
-});
-
-for (let i = 1; i <= 5; i++)console.log(i);
+for (let i = 1; i <= 5; i++) console.log(i);
