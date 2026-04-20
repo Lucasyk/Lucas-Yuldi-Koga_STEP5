@@ -16,7 +16,7 @@ displayBtn.addEventListener("click", () => {
 		return;
 	}
 	//Highlighting the display area
-		displayArea.classList.toggle("highlight");
+	displayArea.classList.toggle("highlight");
 	//Creating Elements
 	const div = document.createElement("div");
 	const tr = document.createElement("tr");
@@ -29,15 +29,15 @@ displayBtn.addEventListener("click", () => {
 	//Appending child to each elements
 	displayArea.appendChild(div);
 	tr.appendChild(button);
-  table.appendChild(tr);
-  //Count the children and remove if it is over 3 counts.
-  const count = table.childElementCount;
-  if (count >= 3) {
-    table.firstChild.remove();
-  }
+	table.appendChild(tr);
+	//Count the children and remove if it is over 3 counts.
+	const count = table.childElementCount;
+	if (count  >=  4) {
+		table.firstChild.remove();
+	}
 	//Adding delete button function
 	button.onclick = function () {
-    button.parentElement.remove();
+		button.parentElement.remove();
 		textCount--;
 		if (textCount < 3) displayBtn.style.visibility = "visible";
 	};
@@ -61,6 +61,4 @@ function getNextColor() {
 	currentIndex = (currentIndex + 1) % colors.length;
 }
 
-
-
-for (let i = 1; i <= 5; i++)console.log(i);
+for (let i = 1; i <= 5; i++) console.log(i);
