@@ -39,7 +39,7 @@ displayBtn.addEventListener("click", () => {
 	button.onclick = function () {
     button.parentElement.remove();
 		textCount--;
-		if (textCount < 3) highlightBtn.style.visibility = "visible";
+		if (textCount < 3) displayBtn.style.visibility = "visible";
 	};
 	//Reset text contents
 	textBox.value = "";
@@ -47,7 +47,7 @@ displayBtn.addEventListener("click", () => {
 	//Incrementing textCount
 	textCount++;
 	if (textCount >= 3) {
-		highlightBtn.style.visibility = "hidden";
+		displayBtn.style.visibility = "hidden";
 	}
 });
 
